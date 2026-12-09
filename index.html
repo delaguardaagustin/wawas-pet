@@ -159,6 +159,24 @@ dialog.visor::backdrop{background:rgba(30,12,2,.82)}
 dialog.visor img{max-height:86vh;width:auto;margin:auto;border-radius:16px;border:5px solid var(--gold-2)}
 dialog.visor .cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--dark);font:800 1.4rem/1 var(--font);cursor:pointer}
 
+/* colorimetría */
+.color{background:var(--surface);border-block:1px solid var(--line)}
+.color .tope{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.color .sec-head{margin-bottom:0}
+.zonas{display:grid;gap:10px}
+.zona{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.zona b{font:800 1.6rem/1 var(--display);color:var(--accent)}
+.mosaico{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mosaico a{display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--line)}
+.mosaico a:first-child{grid-column:span 2;grid-row:span 2}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.mosaico a:hover img{transform:scale(1.03)}
+.mosaico .ig{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--dark)}
+.mosaico .ig svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.color .cat-pie{margin-top:22px}
+@media (max-width:860px){.color .tope{grid-template-columns:1fr}.mosaico{grid-template-columns:repeat(3,1fr)}.mosaico a:first-child{grid-column:span 3;grid-row:auto;aspect-ratio:1/1}.mosaico a:first-child img{object-position:50% 20%}}
+@media (max-width:520px){.mosaico{grid-template-columns:1fr 1fr;gap:10px}.mosaico a:first-child{grid-column:span 2}.mosaico a:last-child{grid-column:span 2;aspect-ratio:1/1}.mosaico a:last-child img{object-position:50% 30%}}
+
 /* antes y después */
 .antes{background:radial-gradient(90% 70% at 10% 0%,#5a2c12 0%,rgba(90,44,18,0) 60%),var(--dark-2);color:#fff}
 .antes .sec-head p{color:#e9d3bd}
@@ -223,7 +241,7 @@ dialog.visor .cerrar{position:absolute;top:10px;right:10px;width:44px;height:44p
 .fab .i{width:24px;height:24px}
 @media (max-width:520px){.fab .fab-txt{display:none}.fab{padding:14px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "additionalType": "https://schema.org/PetStore", "name": "Wawas Pet", "description": "Peluquería canina y felina en Pudahuel. Servicio todo incluido, retiro y entrega de su mascota.", "url": "https://wawaspet.cl/", "image": "https://wawaspet.cl/assets/fotos/hero.jpg", "telephone": "+56993939155", "address": {"@type": "PostalAddress", "streetAddress": "Serrano 1061", "addressLocality": "Pudahuel", "addressRegion": "Región Metropolitana", "addressCountry": "CL"}, "areaServed": ["Pudahuel", "Cerro Navia", "Lo Prado"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:35"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "16:00"}], "priceRange": "$$", "sameAs": ["https://www.instagram.com/wawas.pet/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "additionalType": "https://schema.org/PetStore", "name": "Wawas Pet", "description": "Peluquería canina y felina en Pudahuel. Servicio todo incluido, colorimetría, retiro y entrega de su mascota.", "url": "https://wawaspet.cl/", "image": "https://wawaspet.cl/assets/fotos/hero.jpg", "telephone": "+56993939155", "address": {"@type": "PostalAddress", "streetAddress": "Serrano 1061", "addressLocality": "Pudahuel", "addressRegion": "Región Metropolitana", "addressCountry": "CL"}, "areaServed": ["Pudahuel", "Cerro Navia", "Lo Prado"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:35"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "16:00"}], "priceRange": "$$", "sameAs": ["https://www.instagram.com/wawas.pet/"]}</script>
 </head>
 <body>
 <!-- Propuesta de diseño naranja y dorado para Wawas Pet (07-12-2026). Paleta y tipografía sacadas del logo: naranja, dorado barroco, letras gruesas redondeadas. -->
@@ -235,6 +253,7 @@ dialog.visor .cerrar{position:absolute;top:10px;right:10px;width:44px;height:44p
       <a href="#incluye">Servicio</a>
       <a href="#precios">Precios</a>
       <a href="#catalogo">Catálogo</a>
+      <a href="#colorimetria">Colorimetría</a>
       <a href="#visita">Cómo llegar</a>
       <a class="btn btn-orange" href="https://wa.me/56993939155?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20agendar%20una%20hora" target="_blank" rel="noopener">Agendar hora</a>
     </nav>
@@ -371,6 +390,36 @@ dialog.visor .cerrar{position:absolute;top:10px;right:10px;width:44px;height:44p
     <div class="cat-pie">
       <p>¿Quiere un corte en especial? Mándenos una foto de referencia.</p>
       <a class="btn btn-orange" href="https://wa.me/56993939155?text=Hola%2C%20quiero%20consultar%20por%20un%20corte%20para%20mi%20mascota" target="_blank" rel="noopener">Consultar un corte</a>
+    </div>
+  </div>
+</section>
+
+<section class="color" id="colorimetria">
+  <div class="wrap">
+    <div class="tope">
+      <div class="sec-head">
+        <span class="eyebrow">Colorimetría</span>
+        <h2>Orejas, cola y patitas de colores</h2>
+        <p>Teñimos con productos orgánicos y libres de crueldad animal, suaves con la piel y sin dañar el pelo. Para perros y gatos.</p>
+      </div>
+      <div class="zonas" aria-label="Precios de colorimetría">
+        <div class="zona"><span>Las 2 orejitas</span><b>$7.000</b></div>
+        <div class="zona"><span>La cola</span><b>$4.000</b></div>
+        <div class="zona"><span>Las 4 patas</span><b>$12.000</b></div>
+      </div>
+    </div>
+    <div class="mosaico">
+      <a href="https://www.instagram.com/p/DMq17Ilxkiv/" target="_blank" rel="noopener" aria-label="Poodle con las orejas y las patitas teñidas de naranjo y amarillo (ver en Instagram)"><img src="assets/fotos/color-1.jpg" alt="Poodle con las orejas y las patitas teñidas de naranjo y amarillo" loading="lazy" width="800" height="1000"><span class="ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span></a>
+      <a href="https://www.instagram.com/p/DQMHcR5kQyx/" target="_blank" rel="noopener" aria-label="Poodle con las orejas, la cola y una patita teñidas de morado (ver en Instagram)"><img src="assets/fotos/color-2.jpg" alt="Poodle con las orejas, la cola y una patita teñidas de morado" loading="lazy" width="800" height="1000"><span class="ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span></a>
+      <a href="https://www.instagram.com/p/DMq3incxAbG/" target="_blank" rel="noopener" aria-label="Poodle con anteojos y las orejas y una patita teñidas de rosado (ver en Instagram)"><img src="assets/fotos/color-3.jpg" alt="Poodle con anteojos y las orejas y una patita teñidas de rosado" loading="lazy" width="800" height="1000"><span class="ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span></a>
+      <a href="https://www.instagram.com/p/Da7-cuKkdcU/" target="_blank" rel="noopener" aria-label="Poodle con anteojos, humita rosada y las orejas teñidas de morado (ver en Instagram)"><img src="assets/fotos/color-4.jpg" alt="Poodle con anteojos, humita rosada y las orejas teñidas de morado" loading="lazy" width="800" height="1000"><span class="ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span></a>
+      <a href="https://www.instagram.com/p/DbVn8qRRGcr/" target="_blank" rel="noopener" aria-label="Poodle con la cola teñida de rosado y naranjo (ver en Instagram)"><img src="assets/fotos/color-5.jpg" alt="Poodle con la cola teñida de rosado y naranjo" loading="lazy" width="720" height="900"><span class="ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span></a>
+      <a href="https://www.instagram.com/p/DL-XWOSxd2a/" target="_blank" rel="noopener" aria-label="Gata tricolor con el pecho teñido de amarillo y naranjo (ver en Instagram)"><img src="assets/fotos/color-6.jpg" alt="Gata tricolor con el pecho teñido de amarillo y naranjo" loading="lazy" width="800" height="1000"><span class="ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span></a>
+      <a href="https://www.instagram.com/p/DbVuh0RkdiR/" target="_blank" rel="noopener" aria-label="Husky con las orejas y la cola teñidas de rosado (ver en Instagram)"><img src="assets/fotos/color-7.jpg" alt="Husky con las orejas y la cola teñidas de rosado" loading="lazy" width="800" height="1000"><span class="ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span></a>
+    </div>
+    <div class="cat-pie">
+      <p>Elija el color o mándenos una foto de lo que quiere.</p>
+      <a class="btn btn-orange" href="https://wa.me/56993939155?text=Hola%2C%20quiero%20consultar%20por%20colorimetr%C3%ADa%20para%20mi%20mascota" target="_blank" rel="noopener">Consultar colores</a>
     </div>
   </div>
 </section>
